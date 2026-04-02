@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuroFlow | Solana Behavioral Intent Layer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+    <div class="page-shell">
+      <header class="hero">
+        <nav class="topbar">
+          <div class="brand-lockup">
+            <span class="brand-mark">NF</span>
+            <div>
+              <p class="eyebrow">Solana Hackathon Demo</p>
+              <h1>NeuroFlow</h1>
+            </div>
+          </div>
+          <a class="ghost-button" href="#wallet-flow">Conectar wallet</a>
+        </nav>
+
+        <section class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">A camada de intencionalidade da Solana</p>
+            <h2>Intent Firewall para Solana.</h2>
+            <p class="hero-text">
+              Uma nova camada programável entre intenção e execução, com policy, guardian e cooldown antes
+              da assinatura final. O NeuroFlow reduz erro humano, impulsividade e risco operacional sem
+              sacrificar a velocidade da Solana.
+            </p>
+            <div class="cta-row">
+              <a class="primary-button" href="#intent-firewall">Ver Intent Firewall</a>
+              <a class="secondary-button" href="#why-solana">Ver Why Solana</a>
+            </div>
+          </div>
+
+          <div class="hero-card glass-card">
+            <p class="card-label">Live model</p>
+            <div class="metric-number" id="avg-risk">--</div>
+            <p class="metric-caption">risco médio detectado nas carteiras monitoradas</p>
+            <div class="mini-stats">
+              <div>
+                <span class="mini-value" id="blocked-sessions">--</span>
+                <span class="mini-label">bloqueios ativos</span>
+              </div>
+              <div>
+                <span class="mini-value" id="frictioned-sessions">--</span>
+                <span class="mini-label">sessões com fricção</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </header>
+
+      <main id="main-content">
+        <section class="section-grid" id="problem">
+          <article class="glass-card story-card">
+            <p class="section-tag">Problema</p>
+            <h3>Velocidade sem controle aumenta erro.</h3>
+            <p>
+              A Solana tornou a execução extremamente rápida, mas isso amplifica FOMO, fadiga operacional,
+              erro humano e falta de governança. Hoje, a maioria das wallets ainda só oferece duas opções:
+              assinar ou cancelar.
+            </p>
+          </article>
+
+          <article class="glass-card story-card">
+            <p class="section-tag">Solução</p>
+            <h3>Não é só warning. É enforcement.</h3>
+            <p>
+              O NeuroFlow transforma cada operação sensível em uma Intent Session governada por uma Intent
+              Policy da wallet. Isso habilita guardian, whitelist, limite por valor e cooldown antes da
+              execução final.
+            </p>
+          </article>
+
+          <article class="glass-card story-card">
+            <p class="section-tag">Diferencial</p>
+            <h3>Uma nova primitive para o ecossistema.</h3>
+            <p>
+              O diferencial não está apenas em detectar risco, mas em decidir o que a execução pode fazer
+              com esse risco. Isso posiciona o produto como infraestrutura para wallets, tesourarias e dApps.
+            </p>
+          </article>
+        </section>
+
+        <section class="wallet-section" id="wallet-flow">
+          <div class="section-heading">
+            <p class="section-tag">Wallet real</p>
+            <h3>Conecte Phantom ou Solflare e deixe o NeuroFlow decidir antes da assinatura.</h3>
+          </div>
+
+          <div class="wallet-layout">
+            <article class="glass-card wallet-card">
+              <div class="wallet-header">
+                <div>
+                  <p class="card-label">Connection layer</p>
+                  <h4>Wallet gateway</h4>
+                </div>
+                <span class="wallet-chip" id="wallet-status-chip" aria-live="polite">Desconectada</span>
+              </div>
+              <p class="wallet-copy">
+                O fluxo abaixo usa a carteira real no navegador. Primeiro calculamos o risco comportamental.
+                Se a sessão for considerada segura, montamos uma transação demonstrativa em devnet e
+                pedimos a assinatura. Se o risco estiver alto, a assinatura fica bloqueada.
+              </p>
+              <div class="wallet-actions">
+                <button class="secondary-button" id="connect-wallet" type="button">Conectar wallet</button>
+                <button class="ghost-button" id="disconnect-wallet" type="button">Desconectar</button>
+              </div>
+              <div class="wallet-meta">
+                <div>
+                  <span class="meta-label">Provider</span>
+                  <strong id="provider-name">Não detectado</strong>
+                </div>
+                <div>
+                  <span class="meta-label">Public key</span>
+                  <strong id="wallet-address">Aguardando conexão</strong>
+                </div>
+                <div>
+                  <span class="meta-label">Cluster</span>
+                  <strong id="wallet-cluster">devnet</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card wallet-card">
+              <p class="card-label">Protected signing</p>
+              <h4>Execução guiada por risco</h4>
+              <p class="assistive-copy">
+                O sistema explica o nível de risco antes de qualquer tentativa de assinatura.
+              </p>
+              <div class="wallet-actions">
+                <button class="primary-button" id="protected-sign" type="button">
+                  Analisar e assinar transação demo
+                </button>
+              </div>
+              <div class="cooldown-box" id="cooldown-box" hidden>
+                <span class="meta-label">Cooldown adaptativo</span>
+                <strong id="cooldown-timer">00s</strong>
+              </div>
+              <pre class="wallet-log" id="wallet-log" aria-live="polite">Aguardando conexão da wallet.</pre>
+            </article>
+          </div>
+        </section>
+
+        <section class="intent-section" id="intent-firewall">
+          <div class="section-heading">
+            <p class="section-tag">Intent Firewall</p>
+            <h3>Políticas programáveis transformam clique em intenção antes da execução final.</h3>
+          </div>
+
+          <div class="intent-hero">
+            <article class="glass-card intent-overview-card">
+              <p class="card-label">Solana-native primitive</p>
+              <h4>Policy + Session + Guardian</h4>
+              <p class="assistive-copy">
+                Em vez de mandar a transação direto para a assinatura, a demo mostra uma etapa intermediária
+                de intenção. Essa separação entre policy, session e execution é o núcleo do nosso firewall
+                transacional para Solana.
+              </p>
+              <div class="mini-stats">
+                <div>
+                  <span class="mini-value" id="intent-policy-count">--</span>
+                  <span class="mini-label">policies ativas</span>
+                </div>
+                <div>
+                  <span class="mini-value" id="intent-open-count">--</span>
+                  <span class="mini-label">intents abertas</span>
+                </div>
+              </div>
+            </article>
+            <article class="glass-card intent-overview-card">
+              <p class="card-label">Narrativa de pitch</p>
+              <h4>Execution layer with enforcement</h4>
+              <p class="assistive-copy" id="intent-narrative">
+                Carregando narrativa da camada de intenção.
+              </p>
+            </article>
+          </div>
+
+          <div class="intent-layout">
+            <form class="glass-card intent-form" id="policy-form">
+              <p class="card-label">Intent Policy</p>
+              <p class="assistive-copy">
+                Configure regras por wallet. Esta policy funciona como um esboço de PDA com guardian,
+                whitelist e cooldown.
+              </p>
+              <label for="policy-wallet">
+                Wallet
+                <input id="policy-wallet" type="text" value="demo-wallet" />
+              </label>
+              <label for="policy-name">
+                Nome da policy
+                <input id="policy-name" type="text" value="Guardian Mode" />
+              </label>
+              <div class="form-grid">
+                <label for="policy-guardian">
+                  Guardian
+                  <input id="policy-guardian" type="text" value="guardian-demo.sol" />
+                </label>
+                <label for="policy-max-amount">
+                  Limite maximo em SOL
+                  <input id="policy-max-amount" type="number" step="0.1" value="3" />
+                </label>
+              </div>
+              <div class="form-grid">
+                <label for="policy-cooldown">
+                  Cooldown em segundos
+                  <input id="policy-cooldown" type="number" value="45" />
+                </label>
+                <label for="policy-daily-limit">
+                  Limite diario de intents
+                  <input id="policy-daily-limit" type="number" value="3" />
+                </label>
+              </div>
+              <label for="policy-allowed-protocols">
+                Protocolos permitidos
+                <input id="policy-allowed-protocols" type="text" value="Jupiter, Sanctum, Marinade" />
+              </label>
+              <label class="checkbox-row" for="policy-requires-guardian">
+                <input id="policy-requires-guardian" type="checkbox" checked />
+                Exigir aprovação do guardian antes da execução
+              </label>
+              <button class="primary-button full-width" type="submit">Salvar Intent Policy</button>
+            </form>
+
+            <div class="intent-stack">
+              <form class="glass-card intent-form" id="intent-form">
+                <p class="card-label">Intent Session</p>
+                <p class="assistive-copy">
+                  Registre uma intenção e deixe a policy decidir se ela entra em cooldown, guardian review ou execução.
+                </p>
+                <label for="intent-wallet">
+                  Wallet da intent
+                  <input id="intent-wallet" type="text" value="demo-wallet" />
+                </label>
+                <div class="form-grid">
+                  <label for="intent-protocol">
+                    Protocolo
+                    <input id="intent-protocol" type="text" value="Jupiter" />
+                  </label>
+                  <label for="intent-transaction-type">
+                    Tipo
+                    <input id="intent-transaction-type" type="text" value="swap" />
+                  </label>
+                </div>
+                <label for="intent-amount">
+                  Valor em SOL
+                  <input id="intent-amount" type="number" step="0.1" value="2.4" />
+                </label>
+                <label for="intent-text">
+                  Intenção declarada
+                  <textarea id="intent-text" rows="3">Trocar para rebalancear a carteira sem pressa.</textarea>
+                </label>
+                <button class="secondary-button full-width" type="submit">Criar Intent Session</button>
+              </form>
+
+              <article class="glass-card intent-form">
+                <p class="card-label">Estado atual</p>
+                <div class="intent-session-actions">
+                  <button class="ghost-button" id="approve-intent" type="button">Aprovar guardian</button>
+                  <button class="primary-button" id="execute-intent" type="button">Executar intent</button>
+                  <button class="ghost-button" id="cancel-intent" type="button">Cancelar</button>
+                </div>
+                <pre class="wallet-log intent-log" id="intent-log" aria-live="polite">Aguardando policy/intents.</pre>
+              </article>
+            </div>
+          </div>
+
+          <article class="glass-card intent-timeline-card">
+            <p class="card-label">Intent Sessions</p>
+            <div class="intent-timeline" id="intent-timeline"></div>
+          </article>
+
+          <div class="intent-chain-layout">
+            <article class="glass-card chain-card">
+              <p class="card-label">Policy PDA</p>
+              <h4>Conta deterministica da policy</h4>
+              <pre class="wallet-log chain-log" id="policy-pda-log">Carregando Policy PDA...</pre>
+            </article>
+
+            <article class="glass-card chain-card">
+              <p class="card-label">Intent Session PDA</p>
+              <h4>Conta temporária de execução</h4>
+              <pre class="wallet-log chain-log" id="session-pda-log">Carregando Intent Session PDA...</pre>
+            </article>
+          </div>
+
+          <article class="glass-card chain-card">
+            <p class="card-label">Execution trace</p>
+            <h4>Como isso mapeia para um programa Solana</h4>
+            <div class="chain-steps" id="chain-steps"></div>
+          </article>
+        </section>
+
+        <section class="section-grid" id="why-solana">
+          <article class="glass-card story-card">
+            <p class="section-tag">Why Solana</p>
+            <h3>Baixo custo para adicionar segurança sem quebrar UX.</h3>
+            <p>
+              Policies, intents e aprovações intermediárias só fazem sentido se a rede suportar interações
+              frequentes com custo baixo. A Solana torna esse modelo viável em escala.
+            </p>
+          </article>
+
+          <article class="glass-card story-card">
+            <p class="section-tag">Primitive</p>
+            <h3>Contas determinísticas para policy e sessão.</h3>
+            <p>
+              O MVP atual simula Intent Policy e Intent Session no backend, mas a evolução natural é usar
+              contas e PDAs para transformar policy e enforcement em parte do próprio protocolo.
+            </p>
+          </article>
+
+          <article class="glass-card story-card">
+            <p class="section-tag">Defensibility</p>
+            <h3>Segurança programável como infraestrutura.</h3>
+            <p>
+              O diferencial competitivo é separar intenção de execução. Isso cria uma camada que wallets,
+              tesourarias e dApps podem integrar como infraestrutura, não apenas como aviso visual.
+            </p>
+          </article>
+        </section>
+
+        <section class="simulator-section" id="simulator">
+          <div class="section-heading">
+            <p class="section-tag">Demo interativa</p>
+            <h3>Simule uma sessão e veja a fricção acontecer.</h3>
+          </div>
+
+          <div class="simulator-layout">
+            <form class="glass-card simulator-form" id="analyze-form" aria-describedby="analyze-helper">
+              <p class="assistive-copy" id="analyze-helper">
+                Preencha ou selecione um cenário para simular uma sessão. Campos numéricos aceitam apenas valores válidos.
+              </p>
+              <label for="scenario-select">
+                Cenário pronto
+                <select id="scenario-select"></select>
+              </label>
+              <label for="wallet">
+                Carteira
+                <input id="wallet" name="wallet" type="text" />
+              </label>
+              <label for="protocol">
+                Protocolo
+                <input id="protocol" name="protocol" type="text" />
+              </label>
+              <div class="form-grid">
+                <label for="transactionType">
+                  Tipo de transação
+                  <input id="transactionType" name="transactionType" type="text" />
+                </label>
+                <label for="amountSol">
+                  Valor em SOL
+                  <input id="amountSol" name="amountSol" type="number" step="0.1" />
+                </label>
+              </div>
+              <div class="form-grid">
+                <label for="repeatedTxLast15Min">
+                  Transações nos últimos 15 min
+                  <input id="repeatedTxLast15Min" name="repeatedTxLast15Min" type="number" />
+                </label>
+                <label for="profitAndLossSol">
+                  PnL recente em SOL
+                  <input id="profitAndLossSol" name="profitAndLossSol" type="number" step="0.1" />
+                </label>
+              </div>
+              <div class="form-grid">
+                <label for="sessionDurationMin">
+                  Duração da sessão (min)
+                  <input id="sessionDurationMin" name="sessionDurationMin" type="number" />
+                </label>
+                <label for="recentLiquidations">
+                  Liquidações recentes
+                  <input id="recentLiquidations" name="recentLiquidations" type="number" />
+                </label>
+              </div>
+              <div class="form-grid">
+                <label for="nightActivityScore">
+                  Score de atividade noturna
+                  <input id="nightActivityScore" name="nightActivityScore" type="number" step="0.01" min="0" max="1" />
+                </label>
+                <label for="cooldownIgnoredCount">
+                  Cooldowns ignorados
+                  <input id="cooldownIgnoredCount" name="cooldownIgnoredCount" type="number" />
+                </label>
+              </div>
+              <label for="intentText">
+                Intenção declarada
+                <textarea id="intentText" name="intentText" rows="3"></textarea>
+              </label>
+              <button class="primary-button full-width" type="submit">Analisar sessão</button>
+            </form>
+
+            <aside class="glass-card result-card" aria-live="polite">
+              <p class="section-tag">Behavioral Risk Score</p>
+              <div class="risk-ring" id="risk-ring" aria-hidden="true">
+                <span id="risk-score">--</span>
+              </div>
+              <p class="risk-label" id="risk-label">Aguardando análise</p>
+              <p class="risk-next-step" id="next-step">
+                Escolha um cenário ou preencha os campos para ver a resposta do middleware.
+              </p>
+              <div class="reason-list" id="reason-list"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="rpc-section" id="rpc-playground">
+          <div class="section-heading">
+            <p class="section-tag">Solana RPC</p>
+            <h3>Teste os métodos oficiais da documentação direto pela demo.</h3>
+          </div>
+
+          <div class="rpc-layout">
+            <article class="glass-card rpc-card">
+              <p class="card-label">Network probe</p>
+              <p class="assistive-copy">
+                Verifique se o backend local consegue acessar a Solana devnet e se o endpoint está saudável.
+              </p>
+              <div class="rpc-status-row">
+                <div>
+                  <span class="meta-label">Endpoint</span>
+                  <strong id="rpc-endpoint">Carregando...</strong>
+                </div>
+                <div>
+                  <span class="meta-label">Health</span>
+                  <strong id="rpc-health">--</strong>
+                </div>
+                <div>
+                  <span class="meta-label">Solana core</span>
+                  <strong id="rpc-version">--</strong>
+                </div>
+              </div>
+              <div class="rpc-status-row">
+                <div>
+                  <span class="meta-label">Slot</span>
+                  <strong id="rpc-slot">--</strong>
+                </div>
+                <div>
+                  <span class="meta-label">Blockhash</span>
+                  <strong id="rpc-blockhash">--</strong>
+                </div>
+                <div>
+                  <span class="meta-label">Atualizado em</span>
+                  <strong id="rpc-updated-at">--</strong>
+                </div>
+              </div>
+              <div class="wallet-actions">
+                <button class="secondary-button" id="refresh-rpc-status" type="button">
+                  Atualizar status RPC
+                </button>
+              </div>
+            </article>
+
+            <article class="glass-card rpc-card">
+              <form id="rpc-form" aria-describedby="rpc-helper">
+                <p class="card-label">JSON-RPC playground</p>
+                <p class="assistive-copy" id="rpc-helper">
+                  Escolha um método oficial da Solana e ajuste os parâmetros em JSON quando necessário.
+                </p>
+                <label for="rpc-method">
+                  Método
+                  <select id="rpc-method">
+                    <option value="getHealth">getHealth</option>
+                    <option value="getVersion">getVersion</option>
+                    <option value="getLatestBlockhash">getLatestBlockhash</option>
+                    <option value="getBalance">getBalance</option>
+                  </select>
+                </label>
+                <label for="rpc-params">
+                  Parâmetros JSON
+                  <textarea id="rpc-params" rows="6">[]</textarea>
+                </label>
+                <button class="primary-button full-width" type="submit">Executar método RPC</button>
+              </form>
+              <pre class="wallet-log rpc-log" id="rpc-output" aria-live="polite">Aguardando teste RPC.</pre>
+            </article>
+          </div>
+        </section>
+
+        <section class="architecture-section" id="architecture">
+          <div class="section-heading">
+            <p class="section-tag">Arquitetura</p>
+            <h3>De demo para primitive nativa da Solana.</h3>
+          </div>
+
+          <div class="architecture-grid">
+            <article class="glass-card architecture-card">
+              <span class="step-number">01</span>
+              <h4>Intent Policy PDA</h4>
+              <p>
+                Cada wallet teria uma policy determinística com guardian, cooldown, whitelist de protocolos
+                e limites de valor, persistida como conta dedicada.
+              </p>
+            </article>
+            <article class="glass-card architecture-card">
+              <span class="step-number">02</span>
+              <h4>Intent Session</h4>
+              <p>
+                Toda tentativa sensível vira uma sessão de intenção separada da execução final, passando por
+                cooldown, guardian ou bloqueio antes de liberar a transação.
+              </p>
+            </article>
+            <article class="glass-card architecture-card">
+              <span class="step-number">03</span>
+              <h4>Execução composable</h4>
+              <p>
+                O próximo passo é converter esse enforcement para programa Solana, conectando wallet,
+                RPC, simulação e execução atômica com programas parceiros.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "neuroflow-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo full stack de friccao inteligente para transacoes Solana.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
