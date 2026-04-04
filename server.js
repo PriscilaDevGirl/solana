@@ -13,7 +13,7 @@ const intentSessions = new Map();
 const scenarioCatalog = [
   {
     id: "defi-tilt",
-    label: "Loop de perda em DeFi",
+    label: "Tilt em DeFi",
     wallet: "4T8N...YQ2p",
     cluster: "mainnet-beta",
     protocol: "MarginFi",
@@ -29,7 +29,7 @@ const scenarioCatalog = [
   },
   {
     id: "nft-fomo",
-    label: "FOMO em NFT mint",
+    label: "FOMO em mint",
     wallet: "9K2F...D8mm",
     cluster: "mainnet-beta",
     protocol: "Magic Eden",
@@ -45,7 +45,7 @@ const scenarioCatalog = [
   },
   {
     id: "healthy-investor",
-    label: "Investidor estavel",
+    label: "Investidor disciplinado",
     wallet: "2J7A...Pq91",
     cluster: "mainnet-beta",
     protocol: "Jupiter",
@@ -292,7 +292,7 @@ function analyzeRisk(input) {
 function normalizePolicyInput(input) {
   return {
     wallet: String(input.wallet || "demo-wallet"),
-    policyName: String(input.policyName || "Intent Firewall"),
+    policyName: String(input.policyName || "Volition Core"),
     guardian: String(input.guardian || "guardian-demo"),
     maxAmountSol: Math.max(Number(input.maxAmountSol) || 0, 0),
     cooldownSeconds: Math.max(Number(input.cooldownSeconds) || 0, 0),
@@ -362,9 +362,9 @@ function getIntentSummary() {
   const sessions = Array.from(intentSessions.values()).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
   return {
-    productName: "NeuroFlow Intent Firewall",
+    productName: "Volition Protocol",
     narrative:
-      "Camada de intencao programavel para Solana com politica por wallet, cooldown, guardian e sessao de execucao.",
+      "Volition Protocol é a camada de inteligência comportamental que protege capital em Solana com policy por wallet, cooldown, guardian approval e execução condicional.",
     counts: {
       policies: policies.length,
       openSessions: sessions.filter((session) => session.status !== "executed" && session.status !== "cancelled").length,
@@ -517,8 +517,8 @@ function buildMetrics() {
   const frictionedSessions = enriched.filter((item) => item.analysis.frictionLevel !== "green").length;
 
   return {
-    productName: "NeuroFlow",
-    tagline: "Intent firewall for Solana",
+    productName: "Volition Protocol",
+    tagline: "Volition Protocol for behavioral security on Solana",
     summary: {
       monitoredWallets: 128,
       averageRisk,
@@ -535,7 +535,7 @@ function routeApi(req, res, pathname) {
   if (req.method === "GET" && pathname === "/api/health") {
     sendJson(res, 200, {
       status: "ok",
-      app: "NeuroFlow",
+      app: "Volition Protocol",
       timestamp: new Date().toISOString()
     });
     return true;
@@ -679,7 +679,7 @@ const server = http.createServer(requestHandler);
 
 if (require.main === module) {
   server.listen(PORT, () => {
-    console.log(`NeuroFlow rodando em http://localhost:${PORT}`);
+    console.log(`Volition Protocol rodando em http://localhost:${PORT}`);
   });
 }
 
